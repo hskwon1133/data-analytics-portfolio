@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: mart_funnel
+    description: >
+      구매 퍼널. 사람 기준, 단계 순서 무관(open). 단계 view_item → add_to_cart → begin_checkout → purchase.
+      1행 = 기간 × 단계.
+    columns:
+      - name: period_type
+        description: month / all
+      - name: period_start
+        description: 기간 시작일 (all은 데이터 시작일 2020-11-01)
+      - name: step_order
+        description: 단계 순서 (1~4)
+      - name: step_name
+        description: 단계 이벤트 이름
+      - name: users
+        description: 그 기간에 이 단계 이벤트를 1회 이상 한 사용자 수
+      - name: conv_from_prev
+        description: 바로 앞 단계 users 대비 비율. 1단계는 NULL. open 퍼널이라 1을 넘을 수 있다.
+      - name: conv_from_first
+        description: view_item users 대비 비율
+
+  - name: mart_funnel_cart_skip
+    description: 퍼널 보조 지표. 구매자 중 같은 기간에 add_to_cart 없이 구매한 사용자 수와 비중.
+    columns:
+      - name: period_type
+        description: month / all
+      - name: period_start
+      - name: purchasers
+        description: purchase 이벤트가 1회 이상인 사용자 수
+      - name: purchasers_without_cart
+        description: 구매자 중 같은 기간에 add_to_cart 이벤트가 없는 사용자 수
+      - name: share_without_cart
+        description: purchasers_without_cart / purchasers

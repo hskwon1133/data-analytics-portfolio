@@ -6,6 +6,9 @@ models:
     columns:
       - name: session_key
         description: user_pseudo_id와 ga_session_id를 합친 세션 ID
+        data_tests:
+          - unique
+          - not_null
       - name: user_pseudo_id
       - name: session_date
         description: 세션 첫 이벤트 날짜
