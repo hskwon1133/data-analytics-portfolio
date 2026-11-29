@@ -53,7 +53,7 @@ aggregated as (
         period_type,
         period_start,
         period_end,
-        count(distinct user_pseudo_id) as active_users
+        count(distinct user_pseudo_id) as active_users -- 기간별 활성 사용자 수
     from periods
     group by period_type, period_start, period_end
 
@@ -67,4 +67,6 @@ select
     -- 이 데이터에서는 하루치만 있는 마지막 주(2021-01-31 시작)만 false가 된다.
     (a.period_start >= r.min_date and a.period_end <= r.max_date) as is_complete_period
 from aggregated as a
-cross join data_range as r
+cross join data_range as r  -- 기간 전체가 데이터 범위 안에 들어와야 완전한 기간이다.
+
+
