@@ -58,6 +58,6 @@ select
     step_order,
     step_name,
     users,
-    safe_divide(users, lag(users) over (partition by period_type, period_start order by step_order)) as conv_from_prev,
-    safe_divide(users, first_value(users) over (partition by period_type, period_start order by step_order)) as conv_from_first
+    safe_divide(users, lag(users) over (partition by period_type, period_start order by step_order)) as conv_from_prev, -- 앞 단계 대비 전환율, open funnel이라 1을 넘을 수 있음.
+    safe_divide(users, first_value(users) over (partition by period_type, period_start order by step_order)) as conv_from_first  -- 첫 단계(view_item) 대비 전환율
 from step_users

@@ -25,6 +25,6 @@ select
     period_start,
     countif(did_purchase = 1) as purchasers,
     countif(did_purchase = 1 and did_add_to_cart = 0) as purchasers_without_cart,
-    safe_divide(countif(did_purchase = 1 and did_add_to_cart = 0), countif(did_purchase = 1)) as share_without_cart
+    safe_divide(countif(did_purchase = 1 and did_add_to_cart = 0), countif(did_purchase = 1)) as share_without_cart -- 구매자 중 add_to_cart 없이 구매한 사용자의 비율
 from user_period
 group by period_type, period_start
