@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: int_ga4__sessions
+    description: stg_ga4__events를 session_key 단위로 묶은 세션 중간 모델. 1행 = 1세션.
+    columns:
+      - name: session_key
+        description: user_pseudo_id와 ga_session_id를 합친 세션 ID
+      - name: user_pseudo_id
+      - name: session_date
+        description: 세션 첫 이벤트 날짜
+      - name: is_engaged_session
+        description: 세션 안에 is_engaged = 1인 이벤트가 하나라도 있으면 1, 아니면 0
+
+  - name: mart_active_users
+    description: 기간별 활성 사용자 수. 활성 = 그 기간에 참여 세션이 있는 사용자. 주는 일요일 시작.
+    columns:
+      - name: period_type
+        description: day / week / month
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['day', 'week', 'month']
+      - name: period_start
+        description: 기간 시작일
+      - name: active_users
+        description: 기간 안에서 중복 제거한 활성 사용자 수 (DAU를 더한 값이 아님)
+        data_tests:
+          - not_null
+      - name: is_complete_period
+        description: 기간 전체가 데이터 범위(2020-11-01 ~ 2021-01-31) 안에 있으면 true
