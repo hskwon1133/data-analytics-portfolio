@@ -44,6 +44,7 @@ pip install -r requirements.txt
 ```
 
 dbt 접속 정보는 저장소에 포함되어 있지 않습니다. `~/.dbt/profiles.yml`에 `user_behavior_analytics` 프로필(BigQuery, oauth)을 직접 추가해야 합니다.
+`user_behavior_analytics/profiles.yml.example`을 `~/.dbt/profiles.yml`로 복사한 뒤 `project` 값만 본인의 GCP 프로젝트 ID로 바꾸면 됩니다.
 
 ## 분석 결과
 TODO
