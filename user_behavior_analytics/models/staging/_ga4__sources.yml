@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: ga4
+    description: GA4 공개 샘플 (Google Merchandise Store, 난독화)
+    database: bigquery-public-data
+    schema: ga4_obfuscated_sample_ecommerce
+    tables:
+      - name: events
+        identifier: "events_*"   # 날짜별 샤드 테이블. 모델에서 _TABLE_SUFFIX로 기간을 자른다.

@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_ga4__events
+    description: GA4 이벤트 정제 모델. 1행 = 1이벤트, 2020-11-01 ~ 2021-01-31.
+    columns:
+      - name: event_date
+        description: 이벤트 날짜 (DATE)
+        data_tests:
+          - not_null
+      - name: event_ts
+        description: 이벤트 시각 (TIMESTAMP, event_timestamp 마이크로초 변환)
+      - name: event_name
+        data_tests:
+          - not_null
+      - name: user_pseudo_id
+        description: 기기/브라우저 기준 익명 사용자 ID
+        data_tests:
+          - not_null
+      - name: ga_session_id
+        description: event_params의 ga_session_id (사용자 안에서만 고유)
+      - name: session_key
+        description: user_pseudo_id와 ga_session_id를 합친 세션 ID. ga_session_id가 없으면 NULL.
+      - name: is_engaged
+        description: 이 이벤트의 session_engaged가 문자 '1' 또는 숫자 1이면 1, 그 밖(0, key 없음)은 0
