@@ -17,8 +17,11 @@
 - 실행하지 않은 것을 실행한 것처럼 쓰지 않는다. 결과·수치는 실제로 돌려서 확인한 것만 적고, 아직 안 한 것은 "예정"/TODO로 표시한다.
 
 ## 환경
-- Python 가상환경: `.venv` (Python 3.13). 패키지 버전은 `requirements.txt`.
+- Python 가상환경: `.venv` Python 3.13 이상 (Ubuntu 3.14에서 동작 확인). 패키지 버전은 `requirements.txt`.
 - dbt 프로젝트: `user_behavior_analytics/` (모델은 `models/staging`, `models/marts`). 접속 정보는 저장소 밖 `~/.dbt/profiles.yml`의 `user_behavior_analytics` 프로필.
 - BigQuery 데이터셋은 `uba_` 접두사(`uba_dev`, `uba_dev_staging`, `uba_dev_marts`)로 기존 프로젝트 데이터셋과 분리한다.
 - A/B 테스트 분석: `ab_testing/` (노트북은 `notebook/`, 원본 데이터는 `data/`, gitignore 처리).
 - 매출 KPI 파이프라인: `sales_kpi_pipeline/` (예정).
+
+## 코드 결과 
+- 모든 설명과 요약은 한국어로. 코드, 명령어, 로그 원문만 영어 그대로
