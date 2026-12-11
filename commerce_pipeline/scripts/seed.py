@@ -9,6 +9,7 @@ sql/01_schema.sql 의 테이블 7개에 재현 가능한(random.seed(42), Faker.
       → click_buy_now → purchase
       → 이탈
   purchase 이벤트는 주문에 담긴 상품마다 1행씩, 주문 시각과 같은 시각으로 남긴다.
+  app_events.order_id 는 purchase 이벤트에만 해당 orders.order_id 를 넣고, 나머지 이벤트는 NULL.
   비로그인(customer_id NULL) 세션은 둘러보기만 하고 구매하지 않는다.
 - experiments: 'cart_recommendation' 1개, 고객 200명을 control/treatment 100명씩 배정
 - order_items.unit_price 는 INSERT ... SELECT 로 products.price 를 그대로 복사
@@ -267,13 +268,6 @@ def main() -> None:
 
             sessions = build_sessions(customer_ids, product_ids, popularity, variant_of)
 
-            execute_values(
-                cur,
-                "INSERT INTO app_events (customer_id, session_id, event_name, product_id, event_time) VALUES %s",
-                [e for s in sessions for e in s["events"]],
-                page_size=1_000,
-            )
-
             # 주문은 시간순으로 처리: 주문 생성 → 단가는 products.price 복사 → 재고 차감
             for s in sessions:
                 o = s["order"]
@@ -286,6 +280,7 @@ def main() -> None:
                     (o["customer_id"], status, o["ordered_at"], updated_at),
                 )
                 order_id = cur.fetchone()[0]
+                o["order_id"] = order_id
                 for pid, qty in o["items"]:
                     cur.execute(
                         "INSERT INTO order_items (order_id, product_id, quantity, unit_price, created_at, updated_at) "
@@ -297,6 +292,18 @@ def main() -> None:
                             "UPDATE products SET stock = stock - %s, updated_at = %s WHERE product_id = %s",
                             (qty, o["ordered_at"], pid),
                         )
+
+            # app_events.order_id 가 orders 를 참조하므로 주문을 먼저 넣고 이벤트를 넣는다
+            execute_values(
+                cur,
+                "INSERT INTO app_events (customer_id, session_id, event_name, product_id, order_id, event_time) VALUES %s",
+                [
+                    (cust, sid, name, pid, s["order"]["order_id"] if name == "purchase" else None, t)
+                    for s in sessions
+                    for (cust, sid, name, pid, t) in s["events"]
+                ],
+                page_size=1_000,
+            )
 
             n_events = sum(len(s["events"]) for s in sessions)
             print(f"customers={len(customer_ids)} products={len(product_ids)} "
