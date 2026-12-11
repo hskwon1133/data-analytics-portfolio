@@ -49,6 +49,7 @@ CREATE TABLE app_events (
   session_id VARCHAR(50) NOT NULL,
   event_name VARCHAR(50) NOT NULL CHECK(event_name IN ('view_product', 'click_banner', 'click_buy_now', 'add_to_cart', 'view_recommendation', 'purchase')),
   product_id INT REFERENCES products(product_id),
+  order_id INT REFERENCES orders(order_id),
   event_time TIMESTAMP NOT NULL DEFAULT NOW()
 );
 -- Application events table for tracking user interactions and business events
@@ -83,3 +84,4 @@ CREATE TABLE experiment_assignments (
 );
 
   COMMENT ON TABLE experiment_assignments IS '고객이 A/B 테스트에 참여한 정보를 기록하는 테이블';
+
