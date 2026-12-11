@@ -4,3 +4,5 @@ google-cloud-bigquery==3.47.0
 pandas==3.1.1
 scipy==1.18.1
 jupyter==1.1.1
+Faker==40.69.0
+psycopg2-binary==2.9.13
