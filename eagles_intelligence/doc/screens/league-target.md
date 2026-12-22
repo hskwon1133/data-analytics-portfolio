@@ -20,3 +20,5 @@ game_team, season, target_snapshot, forecast_team. 공통 응답: as_of, dataset
 
 상위 문서: [UI 설계](../08_ui_design.md) · [KPI 기준](../04_kpi_definition.md) · [데이터 모델](../03_data_dictionary.md).
 
+## v0.3 확장: Rival Strategy
+9팀 상대 전적/홈원정/최근 전력/경기 상황, 현재 경쟁팀·잔여 맞대결·다음 시리즈, 직접 경쟁팀 승패 조건별 ΔP(top5) 검증 후 표시. 목표 1/3/5위 선택과 E00 산술 반사실 비교. API02,03,08,09. [전략](../11_simulation_strategy_lab.md) · [확장 와이어프레임](replay_strategy_extensions.md).

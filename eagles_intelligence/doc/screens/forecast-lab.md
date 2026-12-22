@@ -20,3 +20,5 @@ forecast_run, forecast_team, target_snapshot, variable_event. 공통 응답: as_
 
 상위 문서: [UI 설계](../08_ui_design.md) · [KPI 기준](../04_kpi_definition.md) · [데이터 모델](../03_data_dictionary.md).
 
+## v0.3 확장: Historical Replay
+2026 cutoff 기준 모델/오차/검증 여부 비교, Actual vs 가상 시나리오 분리, 모델 미검증 확률 미표시. 2027 Live로 mode 전환. API09~12, [API](../13_api_function_spec.md) · [확장 와이어프레임](replay_strategy_extensions.md) · [검증 프로토콜](../10_2026_backtest_protocol.md).

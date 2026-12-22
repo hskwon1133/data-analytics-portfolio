@@ -22,4 +22,7 @@
 - 배포: env/secret 제외, health check, backup/restore, 외부 DB 미공개, 로그 확인.
 
 ## 현재 상태
-기획/문서 단계. 실행 가능한 Dockerfile·compose.yml·DAG·Django 코드·DB 마이그레이션은 아직 구현하지 않음. 원천 접근 및 실제 성과 수치 역시 미검증.
+기획/문서 단계. 실행 가능한 Dockerfile·compose.yml·DAG·Django 코드·DB 마이그레이션은 아직 구현하지 않음. 경기 단위 원천 접근/모델 성능은 미검증. 2026 공식 집계 기록을 이용한 E00 산술 실험만 완료.
+
+## v0.3 상세 계획
+Phase 0~2의 2026 데이터 확보/검증 후 실험(E01+) 우선, E00 집계 산술 실험 완료. API 계약 및 테스트, 2026 Replay·Rival Strategy·Data Center 확장, DB queue + Airflow 시나리오 배치 추가. 실제 모델/운영 이전 [2026 백테스트](10_2026_backtest_protocol.md) gate 통과 후 [2027 실행](12_2027_execution_plan.md). [API 기능서](13_api_function_spec.md) · [Mermaid 흐름도](14_workflow_pipeline.md) · [기술/품질 보완](15_technical_recommendations.md).

@@ -22,3 +22,6 @@ M2: 경기별 확률 모델(상대 전력, 홈/원정, 일정 및 확인된 선�
 
 ## 검증 및 공개 게이트
 시간 순 분할 historical cutoff 방식(해당 날짜 이전 정보만), M0와 M1/M2 비교. 승수 MAE, 경기 log loss/Brier, 5강 Brier 및 calibration, 예측 구간 실제 포함율, 확률 합·재현성. 초기 표본 제한 시 성능 우위를 주장하지 않는다. 모델 개선/롤백 가능한 버전 관리.
+
+## v0.3 검증 모드 및 전략 실험
+2026은 out-of-time historical replay, 2027은 live. 구체적 시간 절단, M0/M1/M2 ablation, calibration/예측오차 및 E00 완료 결과는 [10 실험](10_2026_backtest_protocol.md), 14개 실험 축/경쟁팀/복합 가정 및 실행 제약은 [11 전략](11_simulation_strategy_lab.md) 참조. 2026 집계 반사실은 확률 모델 아님.
